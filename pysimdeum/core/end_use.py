@@ -255,8 +255,11 @@ class Bathtub(EndUse):
 
             for i in range(freq):
 
-                duration, intensity, temperature = self.fct_duration_intensity_temperature()
-                temperature = self.statistics['temperature']
+                # Bathtub has a fixed duration, intensity and temperature (no subtypes in the toml),
+                # so do not use fct_duration_intensity_temperature() which requires a 'subtype' entry
+                duration = self.fct_duration()
+                intensity = self.fct_intensity()
+                temperature = self.temperature()
                 prob_joint = normalize(prob_user * prob_usage)
 
                 start, end = sample_start_time(prob_joint, day_num, duration, previous_events, self.offset)
